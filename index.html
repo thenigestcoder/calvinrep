@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calvin Airlines</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>✈ Calvin Airlines</h1>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#flights">Flights</a>
+      <a href="#book">Book</a>
+      <a href="#records">My Bookings</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h2>Welcome to Calvin Airlines</h2>
+      <p>A simple flight booking system. Choose a flight, reserve your seat, and manage your bookings in one place.</p>
+      <a class="btn" href="#flights">View Flights</a>
+      <a class="btn" href="#book">Book Now</a>
+    </section>
+
+    <section id="flights">
+      <h2>Available Flights</h2>
+      <div id="flightList" class="cards"></div>
+    </section>
+
+    <section id="book">
+      <h2>Book a Flight</h2>
+      <form id="bookForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="flight">Flight</label>
+            <select id="flight" required></select>
+            <span class="err" id="err-flight"></span>
+          </div>
+          <div>
+            <label for="date">Travel Date</label>
+            <input type="date" id="date" required>
+            <span class="err" id="err-date"></span>
+          </div>
+          <div>
+            <label for="name">Passenger Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Juan Dela Cruz" required>
+            <span class="err" id="err-name"></span>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="juan@example.com" required>
+            <span class="err" id="err-email"></span>
+          </div>
+          <div>
+            <label for="seat">Seat</label>
+            <select id="seat" required></select>
+            <span class="err" id="err-seat"></span>
+          </div>
+        </div>
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </section>
+
+    <section id="confirmation" hidden>
+      <h2>Booking Confirmation</h2>
+      <div id="summary"></div>
+      <p class="note">Payment and email notification are simulated for demonstration only.</p>
+    </section>
+
+    <section id="records">
+      <h2>My Bookings</h2>
+      <div class="form-grid">
+        <div>
+          <label for="search">Search (name or reference no.)</label>
+          <input type="search" id="search" placeholder="Type to search">
+        </div>
+        <div>
+          <label for="filter">Filter by status</label>
+          <select id="filter">
+            <option value="">All</option>
+            <option>Confirmed</option>
+            <option>Checked-in</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <p id="empty" class="note" hidden></p>
+      <table>
+        <thead>
+          <tr><th>Ref</th><th>Passenger</th><th>Route</th><th>Date</th><th>Seat</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section id="help">
+      <h2>About &amp; Help</h2>
+      <p>Calvin Airlines is a fictional airline and a front-end prototype. Bookings are saved only in this browser (localStorage).</p>
+      <ol>
+        <li>Pick a flight in <strong>Available Flights</strong> or in the booking form.</li>
+        <li>Choose a future travel date, enter your details, and pick a free seat.</li>
+        <li>Press <strong>Confirm Booking</strong> to get your reference number.</li>
+        <li>In <strong>My Bookings</strong>, search, check in, cancel, or delete a booking.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>© 2026 Calvin Airlines (fictional)  demo project</footer>
+
+  <div id="msg" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
